@@ -46,7 +46,7 @@ input.onPinReleased(TouchPin.P1, function () {
     }
 })
 let moving = false
-let playmusic = pins.analogReadPin(AnalogReadWritePin.P2) / 5
+let playmusic = 0
 music.setVolume(playmusic)
 let Health2 = 5
 let Health = 5
@@ -121,8 +121,7 @@ basic.forever(function () {
                 `)
         }
     }
-})
-basic.forever(function () {
+    basic.pause(100)
     if (Health == 4) {
         basic.showLeds(`
             # # . # #
@@ -184,7 +183,6 @@ basic.forever(function () {
     }
 })
 basic.forever(function () {
-    music.setBuiltInSpeakerEnabled(false)
     music.play(music.stringPlayable("B F E D C - C - ", 240), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("B F E B F E B F ", 240), music.PlaybackMode.UntilDone)
     music.play(music.stringPlayable("B F E B F E B F ", 240), music.PlaybackMode.UntilDone)
